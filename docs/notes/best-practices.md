@@ -24,6 +24,7 @@ Little. No branch has table guidance of its own.
 - **Ehrenberg 1977, rule 6 (P):** graphs convey qualitative results (up, down, curved, small) that a sentence can often convey too; they say little about the quantities.
 - **Gelman, Pasarica & Dodhia 2002 (S), Kastellec & Leoni 2007 (S):** the case for graphs over tables, especially for regression coefficients and post-estimation quantities. Gelman's 2011 JCGS "Why tables are really much better than graphs" is satire (April Fools), so don't cite it as a defense of tables.
 - **Cook & Teo 2011, PLOS ONE (P, abstract plus results read):** randomized cross-over, 20 volunteers from one university, simulation-study results. Graphs were faster by about 27 s per question. Accuracy was equal for the 10 postgraduates (tables 80%, graphs 78%); undergraduates did worse with tables (60% vs 82%). Small sample, custom graphs, artificial questions. Their review of 313 articles found 38% of tables compared horizontally, 36% had more than 100 numbers, and 86% showed three or more digits.
+- **Koschat 2005 (P):** two reasons for a table beyond look-up: the reader can turn numeric data into their own graphs or models, and a table shows the data with "minimal intervention" (pp. 32-33).
 - **Schwabish 2020 (S):** last rule: use a visualization instead for a large table.
 
 Rule of thumb that survives all of these: a table that someone must scan for a pattern is probably a chart. A table that someone looks things up in or copies from is correctly a table.
@@ -34,9 +35,9 @@ Each rule lists where it comes from. "Agreement" below means independent sources
 
 ### Layout and numbers
 
-1. **Right-align numbers; left-align text; align headings with their column.** GOV.UK (P), Schwabish (S). Decimal-align when the number of decimals varies.
+1. **Right-align numbers; left-align text; align headings with their column.** GOV.UK (P), Schwabish (S). Decimal-align when the number of decimals varies. Koschat (P) requires digit alignment within columns (p. 33); his Fig. 6 deliberately staggers numbers vertically within a row of a wide table to help the eye separate entries (p. 37). That is a qualified exception, not a call for left-aligned numbers.
 2. **Same precision within a column.** GOV.UK (P).
-3. **Round aggressively.** Ehrenberg rule 1 (P): two significant ("effective", meaning varying) digits, because people do mental arithmetic only after rounding to one or two digits. Koschat 2005 (P): five digits or fewer, and retaining too many digits distracts from the leading ones. Cook & Teo's review found 86% of simulation tables showed three or more digits. GOV.UK (P): rounding depends on the audience, and analysts who recompute need more; rounded totals may not sum.
+3. **Round aggressively.** Ehrenberg rule 1 (P): two significant ("effective", meaning varying) digits, because people do mental arithmetic only after rounding to one or two digits. Koschat 2005 (P): five digits or fewer (memory span, Miller 1956; he rescales units, e.g. millions, first), and retaining too many digits distracts from the leading ones. The two standards differ: Ehrenberg's is far stricter and aimed at readers who compare across entries; state which one a rule uses. Cook & Teo's review found 86% of simulation tables showed three or more digits. GOV.UK (P): rounding depends on the audience, and analysts who recompute need more; rounded totals may not sum.
 4. **Comparisons go down columns, not across rows.** Ehrenberg rule 3 (P), Koschat (P), GOV.UK "present data in columns" (P).
 5. **Put the figures close together; use thousands separators; lead with a zero (0.3, not .3).** GOV.UK (P).
 6. **Units once.** In the title if shared, otherwise in the column heading (GOV.UK, P). Schwabish says units only on the first row (S).
@@ -45,9 +46,9 @@ Each rule lists where it comes from. "Agreement" below means independent sources
 
 ### Chrome
 
-9. **Minimal rules.** Butterick (P): turn all borders off, add back only where they help. GOV.UK (P): at minimum a line under the header and lines around summary rows. Schwabish (S): subtle dividers. Koschat (P): light horizontal rules or bands of 3 to 5 rows help tracking.
+9. **Minimal rules.** Butterick (P): turn all borders off, add back only where they help. GOV.UK (P): at minimum a line under the header and lines around summary rows. Schwabish (S): subtle dividers. Koschat (P, his judgment, untested): light horizontal rules or bands every 3 to 5 rows help tracking, or bands set by subject groupings (his Fig. 3 uses five).
 10. **White space groups rows.** GOV.UK (P) (adjacent objects are read as related), Schwabish (S). Ehrenberg rule 5 (P): wide double or triple spacing spreads the columns apart and defeats comparison, so spacing should be tight within a group.
-11. **Shading: avoid, or keep it light.** GOV.UK (P): never the only carrier of meaning (WCAG 1.4.1), contrast at least 3:1. Koschat (P): light hues over gray.
+11. **Shading: light, and never the only carrier of meaning.** GOV.UK (P): WCAG 1.4.1, contrast at least 3:1; treats shading as something to avoid. Koschat (P): actively uses light shaded columns to group non-adjacent comparisons and calls it beneficial (pp. 34-35); light hues over gray. The sources differ in emphasis, not in a tested result.
 12. **Emphasis sparingly.** Schwabish: highlight outliers and headers (S). GOV.UK: no italics, bold sparingly (P, text documents).
 
 ### Titles, headings, notes
@@ -74,8 +75,8 @@ Each rule lists where it comes from. "Agreement" below means independent sources
 
 ## Where the sources disagree or are thin
 
-- **Gridlines vs none.** Practitioners converge on "few and light," but there is no experimental test I found. Koschat's light bands of 3 to 5 rows are the one specific recommendation.
-- **Tables vs graphs for statistical results.** The pro-graph papers (Gelman 2002, Kastellec & Leoni 2007, Cook & Teo 2011) are mostly advocacy plus a small experiment. Another study cited in a search summary found tables more accurate than graphs; I did not read it (U).
+- **Gridlines vs none.** Practitioners converge on "few and light," but there is no experimental test I found. Koschat's light bands of 3 to 5 rows are the one specific recommendation, and it is his judgment.
+- **Tables vs graphs for statistical results.** The pro-graph papers (Gelman 2002, Kastellec & Leoni 2007, Cook & Teo 2011) are mostly advocacy plus a small experiment. Koschat 2005 (P) answers Gelman et al. directly and defends tables as a complement; for model summaries his Fig. 6 is a hybrid (keep the numbers, add a graphical interval column), so his answer to "table or coefficient plot" is both. Another study cited in a search summary found tables more accurate than graphs; I did not read it (U).
 - **Regression tables.** I found no authoritative guidance on layout (coefficient with SE in parentheses below vs beside, stars, number of models per table). This needs its own pass: econ journals' style (AEA), Gelman's blog, Kastellec & Leoni's critique of coefficient tables, and the `modelsummary` and `gt` docs.
 - **Symbols for missing and suppressed values.** GOV.UK has a separate guide; not read.
 - **Sparklines and in-cell charts** (Tufte, Few's bullet graphs in tables): not researched.
@@ -86,7 +87,7 @@ Each rule lists where it comes from. "Agreement" below means independent sources
 - Wainer 1992 "Understanding graphs and tables" (*Educational Researcher*) and 1997 "Improving tabular displays" (*JEBS* 22(1): 1-30): found by title, not read (U). Koschat does not give Wainer's four guidelines (earlier claim was wrong). I did not extract them.
 - Tufte, Few, Knaflic, Wilke: nothing read first-hand on tables.
 - Datawrapper's table guidance: only found help-page titles.
-- Koschat 2005 is now read in full; see `reading-schwabish-wainer-koschat.md`. Open: Koschat's reference list gives Gelman 2002 as pp. 121-131, this note says 121-130.
+- Koschat 2005 is now read in full; see `reading-schwabish-wainer-koschat.md`. Koschat's reference list gives Gelman 2002 as pp. 121-131; Crossref (10.1198/000313002317572790) says 121-130, which this note uses.
 - booktabs documentation (the "no vertical rules" rationale by Fear): not read; the CTAN page has no content.
 
 ## Suggested next steps
