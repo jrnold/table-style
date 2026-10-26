@@ -44,7 +44,7 @@ Research round 2, 2026-10-26. Follows `best-practices.md` (same grades). **P** =
 - **Gelman, Pasarica & Dodhia 2002 (P, PDF extracted):** tables are best for reading off exact numbers; statistical papers usually care about comparisons, so graphs win. Literature review: tables for look-up, graphs for trends and comparisons; novices prefer tables, sophisticated subjects graphs; Meyer et al. (1997) found a table advantage for a tiny dataset. Their examples are simulation and inference tables, not regression tables as such.
 - **Kastellec & Leoni 2007 (S):** abstract only. Regression graphs "emphasize point estimates and confidence intervals" and the authors convert published regression tables into graphs. Full text paywalled; two download attempts returned HTML.
 - **Healy & Moody 2014 (P, passage read):** see R19.
-- **Jann 2014, "Plotting regression coefficients and other estimates" (coefplot, Stata Journal 14(4): 708-737):** DOI verified on Crossref, **content not read (U)**. Jann 2005 (estout) is P for what estout can print.
+- **Jann 2014, "Plotting regression coefficients and other estimates" (coefplot, Stata Journal 14(4): 708-737):** now read in full (Zotero G5XV9C7Z). It is a software article for Stata's `coefplot`; its introduction argues that graphs are easier to interpret than regression tables (tables are "well-suited as a look-up source for specific values"), that ropeladder plots give "an immediate and accurate impression of the statistical precision of results, much preferred over p-values and significance stars in regression tables," and cites Cleveland & McGill for position along a common scale. It gives no table-design rules and no evidence beyond citations (P). Jann 2005 (estout) is P for what estout can print.
 - **modelsummary (P):** ships `modelplot` for coefficient plots but the vignette gives no advice on choosing between plot and table.
 - **Practical reading:** a plot for the headline comparison, a table for the appendix and for readers who need exact values. This is my synthesis, not a quoted rule.
 
@@ -52,7 +52,7 @@ Research round 2, 2026-10-26. Follows `best-practices.md` (same grades). **P** =
 
 | # | Rule | Grade | Source |
 |---|---|---|---|
-| T1 | Randomized trials need a baseline table per group (CONSORT item 15). | P | CONSORT 2010 checklist page <https://pmc.ncbi.nlm.nih.gov/articles/PMC2844943/> (checklist wording only; the E&E text on baseline testing was cut off) |
+| T1 | Randomized trials need a baseline table per group (CONSORT item 15). | P | CONSORT 2010 checklist page <https://pmc.ncbi.nlm.nih.gov/articles/PMC2844943/> and the CONSORT E&E item 15 text, now read (Moher et al. 2010, Zotero UNZREFL4): baseline data go in a table; give variability with mean and SD, or median and a centile range if skewed; "Standard errors and confidence intervals are not appropriate for describing variability"; testing baseline differences is "not necessarily wrong, just illogical." |
 | T2 | No p-values in baseline tables; "there is no validity in conducting hypothesis tests regarding the distribution of baseline covariates between groups." Report clinically meaningful imbalance and adjust in the model. | P | JAMA Instructions for Authors |
 | T3 | The decision to adjust for baseline covariates should not depend on whether baseline differences are significant. | P | CONSORT 2010 page (quoted from the explanation, item 16 cross-reference) |
 | T4 | For observational or matched comparisons use standardized differences, which are not influenced by sample size; 0.10 is a proposed cutoff with no consensus. Austin's Table I (unmatched) reported p-values and standardized differences, Table II (matched) only standardized differences. | P | Austin 2009 <https://pmc.ncbi.nlm.nih.gov/articles/PMC3472075/> |
@@ -60,7 +60,8 @@ Research round 2, 2026-10-26. Follows `best-practices.md` (same grades). **P** =
 | T6 | Report absolute and relative effects for binary outcomes. | P | CONSORT 2010 checklist item 17b |
 | T7 | Explanatory material goes in table footnotes, not headings; give absolute numbers, not just derived percentages. | P | ICMJE |
 | T8 | "Table 1 fallacy" as a named concept. | **U** | I searched for it and found only "Table 2 fallacy" (Westreich & Greenland). The "Table 1 fallacy" name is not something I could confirm; use the JAMA/CONSORT wording above instead. |
-| T9 | STROBE item 14 (descriptive data) guidance. | U | The EQUATOR page links only to downloads; the STROBE E&E (doi:10.1371/journal.pmed.0040297, verified on Crossref) was not read. |
+| T9 | STROBE item 14 (descriptive data) guidance: give mean and SD, or median and percentile range if skewed; ordered categories with few levels as numbers and proportions, not as continuous; by group; "inferential measures such as standard errors and confidence intervals should not be used to describe the variability of characteristics, and significance tests should be avoided in descriptive tables"; report amounts of missing data per variable; P values are not an appropriate criterion for choosing confounders. | P | STROBE E&E (Vandenbroucke et al. 2007, Zotero G5X7LSWW), items 14a, 14b, 16a; read 2026-10-26 |
+| T10 | Outcome tables (CONSORT 17a): per-group summary plus the effect size for the contrast with a confidence interval; "a common error is the presentation of separate confidence intervals for the outcome in each group rather than for the treatment effect"; P values may accompany but not replace intervals; report all planned outcomes, not only the significant ones. STROBE 16a: unadjusted and adjusted estimates with precision, saying which confounders were adjusted for. | P | CONSORT E&E items 17a, 17b; STROBE E&E item 16a |
 
 ### 1.5 Software documentation
 
@@ -187,9 +188,9 @@ Sources: <https://analysisfunction.civilservice.gov.uk/policy-store/symbols-in-t
 - Rao & Card 1994 full text; Table Lens evaluation. LineUp. Heer et al. 2009 PDF.
 - Tufte, *Beautiful Evidence* (book); Few, *Show Me the Numbers* and "Why Most Dashboards Fail" originals; Perceptual Edge sparkline newsletters.
 - ASA statement itself (only the press release); Wasserstein et al. 2019 (403); Amrhein et al. Nature comment (snippet only).
-- Jann 2014 coefplot; stargazer, texreg, gtsummary, gt regression-table docs.
+- stargazer, texreg, gtsummary, gt regression-table docs.
 - APSA, Nature, Science table rules; Nature reporting summary (binary); the AEA Papers and Proceedings PDF (read, no table rule found).
-- CONSORT E&E item 15 text; STROBE E&E; Table 2 fallacy full paper (summary only).
+- Table 2 fallacy full paper (summary only; Zotero RHGTY4IS has no PDF yet). CONSORT E&E and STROBE E&E: items 14-17 read; the rest of both documents not read.
 - Eurostat flags dissemination page (the 2025 change is from a search snippet). Census economic-programs symbols `D`, `S` (search snippet). BLS `(p)`. ONS's own symbols page (Analysis Function is the successor and was read).
 - CSO Ireland and DfE disclosure documents; UNECE/Eurostat SDC handbook.
 - gt (R) nanoplot / sparkline pages (404); reactable data bars.
@@ -211,8 +212,8 @@ DOIs verified on Crossref this session (title, first author and year matched). "
 - Wasserstein, R. L. & Lazar, N. A. (2016). The ASA statement on p-values. *The American Statistician*. doi:10.1080/00031305.2016.1154108. Press release only.
 - Wasserstein, R. L., Schirm, A. L. & Lazar, N. A. (2019). Moving to a world beyond "p < 0.05". *The American Statistician*. doi:10.1080/00031305.2019.1583913. Not read.
 - Amrhein, V., Greenland, S. & McShane, B. (2019). Scientists rise up against statistical significance. *Nature*. doi:10.1038/d41586-019-00857-9. Not read.
-- Moher, D. et al. (2010). CONSORT 2010 explanation and elaboration. *BMJ* 340. doi:10.1136/bmj.c869. Companion checklist page read, not the E&E text.
-- Vandenbroucke, J. P. et al. (2007). STROBE explanation and elaboration. *PLoS Medicine* 4(10). doi:10.1371/journal.pmed.0040297. Not read.
+- Moher, D. et al. (2010). CONSORT 2010 explanation and elaboration. *BMJ* 340. doi:10.1136/bmj.c869. Items 15, 17a and 17b read in the E&E text (Zotero UNZREFL4).
+- Vandenbroucke, J. P. et al. (2007). STROBE explanation and elaboration. *PLoS Medicine* 4(10). doi:10.1371/journal.pmed.0040297. Items 14 and 16 read (Zotero G5X7LSWW).
 - Cook, A. R. & Teo, S. W. L. (2011). The communicability of graphical alternatives to tabular displays of statistical simulation studies. *PLoS ONE* 6(11): e27974. doi:10.1371/journal.pone.0027974. Resolves the author names and title that `best-practices.md` marked as missing.
 - Koschat, M. A. (2005). A case for simple tables. *The American Statistician* 59(1). doi:10.1198/000313005X21429. (From round 1.)
 - Rao, R. & Card, S. K. (1994). The table lens. *CHI '94*. doi:10.1145/191666.191776. Not read.

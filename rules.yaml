@@ -1,0 +1,426 @@
+# Rules for table design, in the shape of jrviz assets/rules.yaml.
+# Derived from docs/notes/best-practices.md and the reading notes beside it. Evidence base: practitioner
+# guides and a few small demonstrations; no controlled study supports any layout rule here, so nothing
+# is graded E.
+# HOUSE DEFAULT (2026-10-26): where sources split, follow Schwabish 2020 (Ten guidelines for better
+# tables). Where he is silent, the rule says so and keeps the best-supported choice. Rules whose basis
+# says "(house default)" take his side; alternatives stay in the text as options.
+# grade: E experimental, C consensus of guides (three or more independent sources read in full),
+#   O opinion/theory (one or two sources, or sources that copy each other), U untested or unverified.
+# level: Strict | Default | Advisory.
+# check: auto | semi | judgment. For tables, "auto" means checkable from the rendered table spec
+#   (column types, formats, markup); there is no sidecar for tables yet.
+# group is the ID prefix: TSEL choice of form, TLAY layout, TNUM numbers, TCHR chrome (rules, fill,
+#   emphasis), TSTR structure and order, TTXT titles and notes, TACC accessibility and markup.
+version: 1
+rules:
+- id: TSEL-1
+  group: TSEL
+  rule: Use a table when readers look up or copy exact values, compare individual values, mix units, or
+    need summary and detail together; use a chart when the job is finding a pattern in a series or a large
+    set
+  basis: Few ch. 3; Tufte 1983 pp. 56, 178; GOV.UK; Koschat; Ehrenberg rule 6; Knaflic. Cook & Teo 2011
+    (n = 20, graphs faster, accuracy equal for postgraduates) is the only experiment [C]; Few and Tufte
+    disagree on small tables
+  grade:
+  - C
+  level: Default
+  scope: Both
+  check: judgment
+- id: TSEL-2
+  group: TSEL
+  rule: One or two numbers go in a sentence, not a table
+  basis: Few ch. 3; Tufte p. 178; Knaflic ch. 2 [O]
+  grade:
+  - O
+  level: Default
+  scope: Both
+  check: judgment
+- id: TSEL-3
+  group: TSEL
+  rule: A table readers will scan for patterns needs an aid (embedded bars or sparklines, a one-hue heatmap
+    with legend) or should be a chart; embedded bars lack a common baseline across columns
+  basis: Schwabish rule 10; Few; Tufte 2006 pp. 47-53; Knaflic; effectiveness of in-cell graphics is untested
+    (regression-sparklines-missing.md 2.2) [O/U]
+  grade:
+  - O
+  - U
+  level: Advisory
+  scope: Both
+  check: judgment
+- id: TLAY-1
+  group: TLAY
+  rule: Right-align numeric columns and their column heads on the decimal, adding zeros to keep the alignment;
+    left-align text and its heads; spanner heads may be centred
+  basis: Schwabish rules 3-4 (house default); GOV.UK; Few ch. 8; Koschat 3.3. Knaflic sometimes centres,
+    Few allows centring only for equal-length entries [C]
+  grade:
+  - C
+  level: Strict
+  scope: Both
+  check: auto
+- id: TLAY-2
+  group: TLAY
+  rule: Same number of decimals within a column, so the decimal point and last digit both align; keep
+    parenthesised negatives right-aligned with positives
+  basis: GOV.UK; Few ch. 8; Schwabish rule 3 [C]
+  grade:
+  - C
+  level: Default
+  scope: Both
+  check: auto
+- id: TLAY-3
+  group: TLAY
+  rule: Put the values to be compared in one column and adjacent; a derived column sits immediately right
+    of its source
+  basis: Ehrenberg rule 3; Koschat; GOV.UK; Few ch. 8 [C]
+  grade:
+  - C
+  level: Default
+  scope: Both
+  check: judgment
+- id: TLAY-4
+  group: TLAY
+  rule: 'Orientation of a time series is a split with no Schwabish default: Few puts time across the columns
+    and rankings down, Ehrenberg''s compare-down-columns rule puts time down the rows; choose by the comparison
+    the reader makes and say which in the title or subtitle'
+  basis: Few ch. 8; Ehrenberg rule 3; untested [O/U]
+  grade:
+  - O
+  - U
+  level: Advisory
+  scope: Both
+  check: judgment
+- id: TLAY-5
+  group: TLAY
+  rule: Digits are lining and equal-width (tabular), in one legible font throughout; never oldstyle figures
+  basis: Few ch. 8; Schwabish rule 3; jrviz Decision 11 [O]
+  grade:
+  - O
+  level: Default
+  scope: Both
+  check: auto
+- id: TLAY-6
+  group: TLAY
+  rule: 'Use space to set the reading direction: more space between rows than columns reads across, more
+    between columns than rows reads down; choose the direction the reader needs'
+  basis: Schwabish rule 6 (house default); Few ch. 8 adds a limit from his examples, row spacing at or
+    below the row height; Wainer 1997 rule IV [O]
+  grade:
+  - O
+  level: Advisory
+  scope: Both
+  check: judgment
+- id: TLAY-7
+  group: TLAY
+  rule: Left-align the title and subtitle with the table so they form a grid; put the most important data
+    top and left
+  basis: Schwabish title and subtitle notes (house default); Knaflic ch. 3 and Practice 2.1 [O]
+  grade:
+  - O
+  level: Advisory
+  scope: Both
+  check: judgment
+- id: TNUM-1
+  group: TNUM
+  rule: 'Use the precision the data support and the reader needs: not five decimals where they suggest
+    false accuracy, not so few that real variation is masked; state the rounding in the title or header.
+    Two effective digits (Ehrenberg, Wainer) is an option for tables meant for comparison, not the default'
+  basis: Schwabish rule 5 (house default); Few and Knaflic agree (purpose-dependent, no digit count);
+    Ehrenberg rule 1 and Wainer (two digits) and Koschat (five or fewer) are stricter [C]. The standards
+    differ
+  grade:
+  - C
+  level: Default
+  scope: Both
+  check: semi
+- id: TNUM-2
+  group: TNUM
+  rule: Thousands separators, a leading zero, a true minus, K/M/B scaling declared in the title or header
+  basis: GOV.UK; Few ch. 8; jrviz Decision 11 [C]
+  grade:
+  - C
+  level: Default
+  scope: Both
+  check: auto
+- id: TNUM-3
+  group: TNUM
+  rule: State units once, in the title or column header (or on the first row only); no symbol on every
+    cell
+  basis: GOV.UK; Schwabish rule 7; Few ch. 8 [C]
+  grade:
+  - C
+  level: Default
+  scope: Both
+  check: auto
+- id: TNUM-4
+  group: TNUM
+  rule: Distinguish zero, suppressed, not available and not applicable with defined symbols or words;
+    never leave a cell blank or use a bare dash
+  basis: Microsoft; GOV.UK; regression-sparklines-missing.md 3.2 [C]
+  grade:
+  - C
+  level: Default
+  scope: Both
+  check: semi
+- id: TNUM-5
+  group: TNUM
+  rule: Significance asterisks are allowed; hang them to the right of the digits so decimals line up,
+    and define the levels in a note. For a table of binary significance results, consider colour for the
+    sign and asterisks for significance
+  basis: Schwabish Examples 2 and 3 (house default); AER and ICMJE push toward intervals, Sociological
+    Science allows two levels; no consensus beyond defining them (regression-sparklines-missing.md 1.2)
+    [O/U]
+  grade:
+  - O
+  - U
+  level: Default
+  scope: Both
+  check: semi
+- id: TNUM-6
+  group: TNUM
+  rule: In regression tables show each estimate with its standard error in parentheses on the next line,
+    right-aligned with closing parentheses hung to the right so decimals line up; set the N, R-squared
+    and fixed-effect rows apart with white space. For a table of many coefficients, convert it to a chart.
+    A column-level error term (Wainer) or an interval graphic (Koschat) is an option, not the default
+  basis: Schwabish Examples 2 and 4 (house default); Wainer 1997 and Koschat Fig. 6 are alternatives [O/U]
+  grade:
+  - O
+  - U
+  level: Default
+  scope: Both
+  check: semi
+- id: TNUM-7
+  group: TNUM
+  rule: In a descriptive or baseline table give each group's mean and standard deviation (median and a
+    centile range if skewed), counts and proportions for categorical variables, and the amount of missing
+    data; do not describe spread with standard errors or confidence intervals, and do not run significance
+    tests on baseline differences
+  basis: CONSORT 2010 E&E item 15; STROBE E&E item 14a-b; JAMA instructions. Schwabish is silent [C]
+  grade:
+  - C
+  level: Default
+  scope: Both
+  check: semi
+- id: TNUM-8
+  group: TNUM
+  rule: In an outcome table give each group's summary and the effect for the contrast with its confidence
+    interval, not separate intervals per group; P values may accompany but not replace intervals; for
+    binary outcomes give absolute and relative effects; state the covariates adjusted for
+  basis: CONSORT 2010 E&E items 17a-17b; STROBE E&E item 16a. Schwabish is silent [C]
+  grade:
+  - C
+  level: Default
+  scope: Both
+  check: semi
+- id: TCHR-1
+  group: TCHR
+  rule: Offset the heads from the body with bold or a rule; at minimum a rule below the column heads and
+    one between the last row and the source or notes; subtle dividers or none in between, never heavy
+    gridlines or a cell border around every number
+  basis: Schwabish rules 1-2 and anatomy (house default); Butterick; GOV.UK; Few ch. 8; Koschat; Knaflic
+    [C]
+  grade:
+  - C
+  level: Default
+  scope: Both
+  check: auto
+- id: TCHR-2
+  group: TCHR
+  rule: Use white space first, light fill second, rules third to separate rows and columns; add a border
+    around the table only when the page needs it to set the table apart
+  basis: Schwabish anatomy (border depends on the document) and rule 2 (house default); Few ch. 8 ranks
+    white space, fill, rules [O]
+  grade:
+  - O
+  level: Advisory
+  scope: Both
+  check: judgment
+- id: TCHR-3
+  group: TCHR
+  rule: Fill, colour and bold are never the only carrier of meaning (WCAG 1.4.1); shaded text and fills
+    keep contrast of at least 3:1
+  basis: GOV.UK; Few ch. 8 (dark fills hurt contrast); Koschat 3.2 [C]
+  grade:
+  - C
+  level: Strict
+  scope: Both
+  check: semi
+- id: TCHR-4
+  group: TCHR
+  rule: For a heatmap table use one sequential hue, or a diverging scale with a deliberate midpoint (the
+    median, or zero when signs matter), with a legend; never red-green; no rainbow fills. Small differences
+    in shade are hard to see, so label values when exactness matters
+  basis: Schwabish Example 3 (house default; red-green avoidance, median or zero midpoint); Knaflic ch.
+    4 and Practice 2.2 (rainbow, small shade differences) [O]
+  grade:
+  - O
+  level: Default
+  scope: Both
+  check: semi
+- id: TCHR-5
+  group: TCHR
+  rule: 'Group similar rows: put repeated labels in group labels or spanner heads with spanner rules,
+    add white space between groups, and keep the same columns in every group; on the web, drop spanners
+    if the tooling cannot mark them up'
+  basis: Schwabish rule 9 (house default); Koschat 3.2 (bands every 3 to 5 rows, his judgment); Few ch.
+    8; Ehrenberg rule 5 [O]
+  grade:
+  - O
+  level: Advisory
+  scope: Both
+  check: judgment
+- id: TCHR-6
+  group: TCHR
+  rule: Emphasis is sparing; bold the header, summaries and outliers; no italics for data; no mixing fonts
+    to emphasize
+  basis: GOV.UK; Schwabish rules 1 and 8; Few ch. 8 [C]
+  grade:
+  - C
+  level: Default
+  scope: Both
+  check: semi
+- id: TCHR-7
+  group: TCHR
+  rule: Summary rows and columns are visibly but subtly different from detail (a rule, bold or light fill),
+    so a summary column is not read as another period
+  basis: GOV.UK; Few ch. 8; Wainer; Ehrenberg rule 2; Schwabish rule 2 [C]
+  grade:
+  - C
+  level: Default
+  scope: Both
+  check: semi
+- id: TCHR-8
+  group: TCHR
+  rule: 'No zebra striping by default (Schwabish does not use it and the sources split: Few allows it
+    very light on long wide tables, Knaflic advises against); use light shading only to set apart a total
+    or average column'
+  basis: Schwabish rule 2 (house default; silent on zebra); Few ch. 8; Knaflic Practice 2.1; untested
+    [O/U]
+  grade:
+  - O
+  - U
+  level: Advisory
+  scope: Both
+  check: judgment
+- id: TCHR-9
+  group: TCHR
+  rule: In a larger table, highlight the outliers or key values with bold or light shading so readers
+    who need only the important numbers find them; say in the subtitle or a note what the highlight means
+  basis: Schwabish rule 8 (house default); Wainer 1992 and 1997 (highlight residuals past twice the root
+    mean squared residual, with a sign) [O]
+  grade:
+  - O
+  level: Default
+  scope: Both
+  check: semi
+- id: TSTR-1
+  group: TSTR
+  rule: Order rows by value or another variable that carries the argument (size, date, region), not alphabetically;
+    alphabetical only when the reader's job is finding a named item, then add a locator or sort control
+  basis: Schwabish Example 3 (alphabetical by author is "the least useful way"; house default); Ehrenberg
+    rule 4; Wainer; Few; Tufte p. 178; GOV.UK; Google; Microsoft [C]
+  grade:
+  - C
+  level: Default
+  scope: Both
+  check: semi
+- id: TSTR-2
+  group: TSTR
+  rule: Include row and column summaries (total, mean or median, count, range) when they give the reader
+    a standard of comparison; they may lead the table when they matter more than the detail
+  basis: Ehrenberg rule 2; Wainer rule III; Few ch. 8; GOV.UK [C]
+  grade:
+  - C
+  level: Default
+  scope: Both
+  check: judgment
+- id: TSTR-3
+  group: TSTR
+  rule: Decide the table's purpose first, communicate or archive, and drop what does not serve it; an
+    archival or machine-readable table is a separate data file
+  basis: Wainer 1992 and 1997; Schwabish intro; GOV.UK reference-table guidance [O]
+  grade:
+  - O
+  level: Advisory
+  scope: Both
+  check: judgment
+- id: TSTR-4
+  group: TSTR
+  rule: Do not mix unrelated variables or several dependent variables in one table; split and place the
+    parts adjacent. Tufte's organized "supertable" is the counterexample
+  basis: Wainer 1997 (from Bertin); Few ch. 8; Tufte pp. 179-180 disagrees; untested [O/U]
+  grade:
+  - O
+  - U
+  level: Advisory
+  scope: Both
+  check: judgment
+- id: TSTR-5
+  group: TSTR
+  rule: Repeat the column headers on each page and in each group, and the current row header at the top
+    of a continued page; freeze the header row on screen
+  basis: Few ch. 8; Microsoft; GOV.UK [C]
+  grade:
+  - C
+  level: Default
+  scope: Both
+  check: semi
+- id: TSTR-6
+  group: TSTR
+  rule: Do not merge cells in the body; split a long table or one with multi-level headers; keep cells
+    short and parallel
+  basis: Google; Microsoft; GOV.UK (merged cells only in HTML with correct markup) [O]
+  grade:
+  - O
+  level: Default
+  scope: Both
+  check: auto
+- id: TTXT-1
+  group: TTXT
+  rule: Give every table a title that states the message, plus a subtitle with population, unit and period
+  basis: Schwabish; GOV.UK; Google; Microsoft; Ehrenberg (title as message) [C]
+  grade:
+  - C
+  level: Default
+  scope: Both
+  check: judgment
+- id: TTXT-2
+  group: TTXT
+  rule: Column headings name the content precisely, in sentence case without ending punctuation; header
+    plus cell does not form a sentence
+  basis: Microsoft; Google [O]
+  grade:
+  - O
+  level: Advisory
+  scope: Both
+  check: semi
+- id: TTXT-3
+  group: TTXT
+  rule: Avoid footnotes; where needed, put the marker in the title, heading or row label, never in a data
+    cell, and put the source under the table
+  basis: GOV.UK; Google; Schwabish [C]
+  grade:
+  - C
+  level: Default
+  scope: Both
+  check: semi
+- id: TACC-1
+  group: TACC
+  rule: Use real table markup with header cells and scope; never an image of a table; no blank spacer
+    rows or columns
+  basis: GOV.UK (WCAG 1.4.5); Google; Schwabish rule 9 [C]
+  grade:
+  - C
+  level: Strict
+  scope: Both
+  check: auto
+- id: TACC-2
+  group: TACC
+  rule: Indentation for hierarchy is fine in a table for reading and wrong in a machine-readable one
+  basis: GOV.UK [O]
+  grade:
+  - O
+  level: Advisory
+  scope: Both
+  check: semi
