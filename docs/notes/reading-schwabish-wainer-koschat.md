@@ -1,4 +1,4 @@
-# Reading notes: Koschat 2005 (read in full); Schwabish 2020 and Wainer 1992/1997 (not obtained)
+# Reading notes: Koschat 2005 (read in full); Schwabish 2020 and Wainer 1992/1997 were not available then (see reading-wainer-schwabish-full-text.md)
 
 Written 2026-10-26. Page numbers are journal pages (Koschat 2005, *The American Statistician* 59(1), pp. 31-40).
 
