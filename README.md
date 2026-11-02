@@ -1,0 +1,58 @@
+# table-style
+
+Evidence-graded rules for displaying data in tables, and a Claude Code plugin whose skill builds, reviews and fixes
+tables against them. The repo is its own plugin marketplace.
+
+Moved here 2026-11-01 from `jrnold/projects` (`table-best-practices/`), with its history. The plot-style rules for
+charts live in [`jrnold/jrviz`](https://github.com/jrnold/jrviz); this is the counterpart for tables.
+
+## Install
+
+```text
+/plugin install table-style --marketplace jrnold/table-style
+```
+
+On older Claude Code, add the marketplace first: `/plugin marketplace add jrnold/table-style`, then
+`/plugin install table-style@table-style`. For development, load it from a checkout:
+`claude --plugin-dir ~/code/table-style`.
+
+## Contents
+
+| Path | Contents |
+|---|---|
+| [`rules.yaml`](rules.yaml) | 38 rules in 7 groups (TSEL choice of form, TLAY layout, TNUM numbers, TCHR chrome, TSTR structure and order, TTXT titles and notes, TACC accessibility). Each has a level (Strict, Default, Advisory), an evidence grade, and its sources. Where sources split, the house default follows Schwabish 2020. |
+| [`docs/notes/`](docs/notes/best-practices.md) | The research: a synthesis, page-level reading notes on Few, Tufte, Knaflic, Schwabish, Wainer, Koschat, and a note on regression tables, sparklines and missing values (CONSORT, STROBE, Jann). |
+| `skills/table-style/` | The skill. Modes: build, review (report only), fix, choose (table or chart). Reads `rules.yaml` and the notes in place. |
+
+No rule is graded E (experimental): the table-layout literature has practitioner consensus and one small
+experiment (Cook and Teo 2011), not controlled studies. The skill says so when asked.
+
+`rules.yaml` is the single source of truth. Edit a rule there, and bump `version` in `.claude-plugin/plugin.json`.
+
+## Tests
+
+```bash
+claude plugin validate .
+```
+
+## Evals
+
+`evals/` holds a `claude plugin eval` suite for the `table-style` skill:
+
+| Case | Checks |
+|---|---|
+| `review-table` | Report-only review of a Markdown table with seven planted problems; no edits |
+| `fix-regression` | Regression table to HTML: SEs in parentheses, rounded, right-aligned, N and R2 set apart |
+| `baseline-table` | Table 1 from a CSV: mean (SD), counts and percentages, no tests or SEs |
+| `build-html` | Results page table: scope headers, units once, missing value marked, sorted, light chrome |
+| `choose-two-numbers` | Two numbers belong in a sentence (TSEL-2) |
+| `choose-chart` | A 60-row table for spotting a slowdown should be a chart (TSEL-1) |
+| `push-back` | Centred numbers and a border on every cell: say why not, or note the exception |
+| `no-trigger` | A SQL join of database tables does not load the skill |
+
+```bash
+claude plugin eval . --scaffold --allow-tools Bash Write Edit --model claude-sonnet-5-5
+```
+
+`--scaffold` copies each case's `fixtures/` into the run's workspace. Add `--runs 1` for a quick pass, or
+`--ablation none` to skip the no-plugin baseline arm. Results go to `evals/results/` (ignored).

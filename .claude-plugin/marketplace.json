@@ -1,0 +1,12 @@
+{
+  "name": "table-style",
+  "owner": { "name": "Jeff Arnold" },
+  "metadata": { "description": "Marketplace for the table-style data table style guide plugin" },
+  "plugins": [
+    {
+      "name": "table-style",
+      "source": "./",
+      "description": "Evidence-graded rules for displaying data in tables (layout, numbers, chrome, structure, titles, accessibility) and a skill that builds, reviews and fixes them"
+    }
+  ]
+}
