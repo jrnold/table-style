@@ -8,12 +8,14 @@ from pathlib import Path
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "lint_table.py"
 spec = importlib.util.spec_from_file_location("lint_table", SCRIPT)
+assert spec is not None
+assert spec.loader is not None
 lt = importlib.util.module_from_spec(spec)
 sys.modules["lint_table"] = lt
 spec.loader.exec_module(lt)
 
-FS = " "  # figure space
-PS = " "  # punctuation space
+FS = "\u2007"  # figure space
+PS = "\u2008"  # punctuation space
 
 
 def rules(text, name="t.md"):
@@ -49,7 +51,8 @@ def test_ragged_decimals_flagged_tlay2():
 def test_ascii_space_padding_not_enough():
     md = "| A | B |\n|:--|--:|\n| x | 38   |\n| y | 41.5 |\n| z | 120  |\n"
     msgs = [f.message for f in lt.lint_text("t.md", md) if f.rule == "TLAY-2"]
-    assert msgs and "ASCII" in msgs[0]
+    assert msgs
+    assert "ASCII" in msgs[0]
 
 
 def test_figure_space_padding_passes():
@@ -71,11 +74,12 @@ def test_blank_and_dash_flagged_tnum4():
 def test_hyphen_minus_and_leading_zero_tnum2():
     md = "| A | B |\n|:--|--:|\n| x | -0.6 |\n| y | .5 |\n| z | 2.5 |\n"
     msgs = [f.message for f in lt.lint_text("t.md", md) if f.rule == "TNUM-2"]
-    assert any("true minus" in m for m in msgs) and any("leading zero" in m for m in msgs)
+    assert any("true minus" in m for m in msgs)
+    assert any("leading zero" in m for m in msgs)
 
 
 def test_true_minus_ok():
-    md = "| A | B |\n|:--|--:|\n| x | −0.6 |\n| y | 0.5 |\n| z | 2.5 |\n"
+    md = "| A | B |\n|:--|--:|\n| x | \u22120.6 |\n| y | 0.5 |\n| z | 2.5 |\n"
     assert "TNUM-2" not in rules(md)
 
 
@@ -200,12 +204,17 @@ def test_cli_exit_codes_and_json(tmp_path):
     good.write_text(GOOD_MD)
     bad = tmp_path / "bad.md"
     bad.write_text(GOOD_MD.replace("--:", ":-:"))
-    run = lambda *a: subprocess.run(
-        [sys.executable, str(SCRIPT), *a], capture_output=True, text=True
-    )
+
+    def run(*a):
+        # The interpreter, script path and arguments are this test's own fixtures
+        return subprocess.run(  # noqa: S603
+            [sys.executable, str(SCRIPT), *a], capture_output=True, text=True, check=False
+        )
+
     assert run(str(good)).returncode == 0
     r = run("--json", str(bad))
-    assert r.returncode == 1 and json.loads(r.stdout)[0]["rule"] == "TLAY-1"
+    assert r.returncode == 1
+    assert json.loads(r.stdout)[0]["rule"] == "TLAY-1"
     assert run(str(tmp_path / "missing.md")).returncode == 2
     other = tmp_path / "x.csv"
     other.write_text("a,b")
