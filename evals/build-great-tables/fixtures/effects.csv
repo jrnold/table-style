@@ -1,0 +1,6 @@
+metric,estimate,se,n
+Sessions per user,2.0431,0.3127,48210
+Conversion (pp),0.8273,0.3671,47980
+Revenue per user ($),12.3456,0.1189,48105
+Latency (ms),150.72,4.31,48350
+Churn (pp),0.0412,0.0098,47600

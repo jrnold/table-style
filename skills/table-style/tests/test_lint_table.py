@@ -219,3 +219,44 @@ def test_cli_exit_codes_and_json(tmp_path):
     other = tmp_path / "x.csv"
     other.write_text("a,b")
     assert run(str(other)).returncode == 2
+
+
+def test_great_tables_decimal_alignment_is_aligned():
+    # Exact cell text from great_tables cols_align_decimal(): figure spaces, and for a whole number
+    # one ordinary space where the decimal point would be.
+    cells = [
+        "\u2007\u20072.04\u2007",
+        "\u2007\u20070.8\u2007\u2007",
+        "\u200712.35\u2007",
+        "151 \u2007\u2007\u2007",
+        "\u2007\u20070.041",
+    ]
+    rows = "".join(
+        f"<tr><th scope='row'>r{i}</th><td style='text-align:right'>{c}</td></tr>"
+        for i, c in enumerate(cells)
+    )
+    h = (
+        "<style>table{font-variant-numeric:tabular-nums}</style><table><thead><tr>"
+        "<th scope='col'>m</th><th scope='col'>est</th></tr></thead><tbody>"
+        + rows
+        + "</tbody></table>"
+    )
+    assert "TLAY-2" not in rules(h, "t.html")
+
+
+def test_ascii_only_trailing_space_still_ragged_in_html():
+    h = (
+        "<style>table{font-variant-numeric:tabular-nums}</style><table><thead><tr>"
+        "<th scope='col'>m</th><th scope='col'>est</th></tr></thead><tbody>"
+        "<tr><th scope='row'>a</th><td style='text-align:right'>38   </td></tr>"
+        "<tr><th scope='row'>b</th><td style='text-align:right'>41.5</td></tr>"
+        "</tbody></table>"
+    )
+    assert "TLAY-2" in rules(h, "t.html")
+
+
+def test_merged_cell_in_footer_is_allowed():
+    h = GOOD_HTML.replace(
+        "</tbody>", '</tbody><tfoot><tr><td colspan="2">Source: x</td></tr></tfoot>'
+    )
+    assert "TSTR-6" not in rules(h, "t.html")

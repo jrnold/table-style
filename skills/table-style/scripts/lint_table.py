@@ -123,10 +123,13 @@ def width_after_integer(text: str) -> int:
     """
     t = html.unescape(text)
     t = re.sub(r"<[^>]+>", "", t).replace("**", "").replace("`", "").strip(" \t")
-    pad = 0
-    while t and t[-1] in PAD_CHARS:
-        pad += 1
-        t = t[:-1]
+    # Trailing run of spaces. Ordinary spaces alone collapse when rendered and count for nothing,
+    # but a run that includes a pad character survives, ordinary spaces included (great_tables uses
+    # one in place of the decimal point), so every character in it counts.
+    run = re.search(rf"[ \t{re.escape(PAD_CHARS)}]*$", t)
+    trailing = run.group(0) if run else ""
+    pad = len(trailing) if any(ch in PAD_CHARS for ch in trailing) else 0
+    t = t[: len(t) - len(trailing)]
     t = re.sub(r"[)%*\u2020\u2021\s]+$", "", t)
     m = re.search(r"\.(\d*)$", t)
     return (1 + len(m.group(1)) if m else 0) + pad
@@ -525,7 +528,8 @@ def check_html_structure(t: Table, rep: Report) -> None:
             )
     merged = [
         c
-        for r in t.body_rows()
+        for r in t.rows
+        if r and r[0].section == "body"
         for c in r
         if c.tag == "td"
         and (

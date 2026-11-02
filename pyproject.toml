@@ -1,6 +1,6 @@
 [project]
 name = "table-style"
-version = "0.2.0"
+version = "0.3.0"
 description = "Evidence-graded table style guide: rules, a Claude Code skill and a table linter"
 requires-python = ">=3.11"
 dependencies = []

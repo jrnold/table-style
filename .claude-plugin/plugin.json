@@ -1,7 +1,7 @@
 {
   "name": "table-style",
   "description": "Jeff's evidence-graded style guide for data tables: 38 rules for choosing table or chart, layout, numbers, chrome, structure, titles and accessibility, with regression, baseline and outcome table conventions. A skill that builds, reviews and fixes tables in any stack",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "author": { "name": "Jeff Arnold" },
   "repository": "https://github.com/jrnold/table-style"
 }

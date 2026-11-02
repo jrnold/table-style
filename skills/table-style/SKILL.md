@@ -1,6 +1,6 @@
 ---
 name: table-style
-description: Use when making, revising or reviewing a data table for Jeff's work in any stack (Markdown, HTML, LaTeX, gt, great_tables, kableExtra, modelsummary, stargazer, pandas Styler, Quarto, spreadsheets), or deciding whether numbers belong in a table or a chart. Covers regression, baseline (Table 1) and outcome tables, results tables for experiments, alignment, digits, units, missing values, sorting, gridlines, shading, titles, notes and accessible markup. Applies the evidence-graded rules in this plugin, which take precedence over generic table advice. Not for joining or reshaping tables of data in SQL or pandas.
+description: Use when making, revising or reviewing a data table for Jeff's work in any stack (Python great_tables and pandas Styler, TypeScript and JavaScript, Markdown, HTML, LaTeX, R gt, kableExtra, modelsummary, stargazer, Quarto, spreadsheets), or deciding whether numbers belong in a table or a chart. Covers regression, baseline (Table 1) and outcome tables, results tables for experiments, alignment, digits, units, missing values, sorting, gridlines, shading, titles, notes and accessible markup. Applies the evidence-graded rules in this plugin, which take precedence over generic table advice. Not for joining or reshaping tables of data in SQL or pandas.
 allowed-tools: Read, Edit, Write, Bash, Grep, Glob, AskUserQuestion
 ---
 
@@ -10,11 +10,12 @@ Build tables that let a reader look up, compare or copy exact numbers without ef
 
 The rules are `${CLAUDE_PLUGIN_ROOT}/rules.yaml` (38 rules; id, rule, basis, grade, level, check). The evidence is in `${CLAUDE_PLUGIN_ROOT}/docs/notes/`. Read `rules.yaml` before you build or review. Open a note only when a case needs its detail:
 
-  | Note                                                                                                                         | Read when                                                                                         |
-  | ---------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-  | `best-practices.md`                                                                                                          | The rule's basis is unclear, or sources disagree; has the "Where the sources disagree" list       |
-  | `regression-sparklines-missing.md`                                                                                           | Regression, baseline or outcome tables (CONSORT, STROBE), in-cell graphics, missing-value symbols |
-  | `reading-few-tufte.md`, `reading-knaflic.md`, `reading-schwabish-wainer-koschat.md`, `reading-wainer-schwabish-full-text.md` | You need the page-level source for a rule                                                         |
+  | Note                                                                                                                         | Read when                                                                                                                                                                    |
+  | ---------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+  | `best-practices.md`                                                                                                          | The rule's basis is unclear, or sources disagree; has the "Where the sources disagree" list                                                                                  |
+  | `regression-sparklines-missing.md`                                                                                           | Regression, baseline or outcome tables (CONSORT, STROBE), in-cell graphics, missing-value symbols                                                                            |
+  | `references/python-and-js.md`                                                                                                | Building the table in Python (great_tables, pandas Styler) or JavaScript and TypeScript: verified recipes, per-row rounding, decimal alignment, what each library gets wrong |
+  | `reading-few-tufte.md`, `reading-knaflic.md`, `reading-schwabish-wainer-koschat.md`, `reading-wainer-schwabish-full-text.md` | You need the page-level source for a rule                                                                                                                                    |
 
 Grades: **E** experimental, **C** consensus of three or more independent guides, **O** opinion or theory, **U** untested. No rule here is graded E: nothing in the table-layout literature is a controlled study. Say so when asked how strong the evidence is, and do not present a C or O rule as tested.
 
@@ -35,7 +36,7 @@ If a request is ambiguous between Review and Fix, Review.
 
 2. **Write the table contract** in one line before any code: `Message | Purpose (lookup, compare, archive) | Reader | Rows and columns | Unit and precision | Format and destination`. Ask at most two questions, only if the purpose or destination is unclear. A table meant to be copied or machine-read (archive) is a separate data file with its own rules (TSTR-3, TACC-2).
 
-3. **Build** in the project's stack. Work through the groups in this order and keep a list of rules you deliberately break:
+3. **Build** in the project's stack. For Python (great_tables, pandas) or JavaScript and TypeScript, read `${CLAUDE_PLUGIN_ROOT}/skills/table-style/references/python-and-js.md` first and start from its recipe; the library defaults fail the rules. Work through the groups in this order and keep a list of rules you deliberately break:
    - **Numbers first** (TNUM): precision, separators, true minus, units once, missing-value symbols. Round at the end, never before computing. For any estimate shown with a standard error, SD or interval, the uncertainty sets the digits (TNUM-1, below).
    - **Layout** (TLAY): right-align numbers on the decimal, comparisons in columns, tabular lining figures. Numbers must be aligned (TLAY-1, TLAY-2): pick the column's precision as the minimum, maximum or median precision of its entries, or the precision that shows the differences between rows, and say which in your delivery note when it is not obvious. Round entries that have more digits. Pad entries that have fewer with whitespace, never zeros, so alignment does not suggest precision the data lack. Mechanics: figure space (U+2007) or `&numsp;` in Markdown and HTML with `font-variant-numeric: tabular-nums`; `cols_align_decimal()` in gt; `siunitx` `S` columns in LaTeX; a number format with `?` placeholders in spreadsheets.
    - **Structure** (TSTR): order rows by value or by the argument, not alphabetically unless lookup of named items is the job; summaries; no merged body cells; repeat headers.
@@ -45,7 +46,7 @@ If a request is ambiguous between Review and Fix, Review.
 
 4. **Use the right pattern for statistical tables.** Regression: estimate with its standard error in parentheses on the next line, closing parentheses hung right, N and fit rows set apart (TNUM-5, TNUM-6); many coefficients should be a chart. Baseline: mean and SD, counts and proportions, missingness, no standard errors for spread and no significance tests (TNUM-7). Outcome: each group's summary plus the contrast with its confidence interval (TNUM-8).
 
-5. **Lint, then render and look.** For a Markdown, Quarto or HTML table, run the mechanical checks on the file and fix every finding or note the exception:
+5. **Lint, then render and look.** For a Markdown, Quarto or HTML table, run the mechanical checks on the file and fix every finding or note the exception. A table built in code (great_tables, Styler, a JS function) is linted by writing its HTML to a file first:
    ```bash
    uv run "${CLAUDE_PLUGIN_ROOT}/skills/table-style/scripts/lint_table.py" table.md   # add --json for machine output
    ```
