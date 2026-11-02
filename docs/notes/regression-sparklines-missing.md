@@ -115,16 +115,16 @@ Design implication from `fmt_nanoplot`: the missing-value default of `gap` is th
 
 ### 3.1 What each publisher does
 
-| Meaning | UK Analysis Function (P) | Eurostat (P) | Statistics Canada (P) | US Census ACS (P) | BLS (P) |
-|---|---|---|---|---|---|
-| True zero | "0" only for a true zero | `0` | (use 0) | not stated | not stated |
-| Rounds to zero but is not zero | `[low]` (use `[k]` for sensitive data; `[high]` for percentages rounding to 100) | `0n` | `0s` | not stated | not stated |
-| Not available | `[x]` | `:` | `..` (specific period) and `.` (never published) | `(X)` "not applicable or not available" | `-` "Data not available" |
-| Not applicable | `[z]` | `-` (or `:z`) | `...` | `(X)` (same as above) | not stated |
-| Suppressed, confidential | `[c]` | `:c` | `x` (Statistics Act); `F` too unreliable to publish | `N` (cannot display) | not stated |
-| Low reliability | `[u]` (numbered `u1`, `u2`) | `u` | `E` use with caution | not stated | not stated |
-| Estimated / provisional / revised | `[e]`, `[p]`, `[r]` | `e`, `p` | `p`, `r` | not stated | `(p)` seen via a search summary only |
-| Break in series | `[b]` | `|` or `b` | not stated | not stated | not stated |
+  | Meaning                           | UK Analysis Function (P)                                                         | Eurostat (P)  | Statistics Canada (P)                               | US Census ACS (P)                       | BLS (P)                              |
+  | --------------------------------- | -------------------------------------------------------------------------------- | ------------- | --------------------------------------------------- | --------------------------------------- | ------------------------------------ |
+  | True zero                         | "0" only for a true zero                                                         | `0`           | (use 0)                                             | not stated                              | not stated                           |
+  | Rounds to zero but is not zero    | `[low]` (use `[k]` for sensitive data; `[high]` for percentages rounding to 100) | `0n`          | `0s`                                                | not stated                              | not stated                           |
+  | Not available                     | `[x]`                                                                            | `:`           | `..` (specific period) and `.` (never published)    | `(X)` "not applicable or not available" | `-` "Data not available"             |
+  | Not applicable                    | `[z]`                                                                            | `-` (or `:z`) | `...`                                               | `(X)` (same as above)                   | not stated                           |
+  | Suppressed, confidential          | `[c]`                                                                            | `:c`          | `x` (Statistics Act); `F` too unreliable to publish | `N` (cannot display)                    | not stated                           |
+  | Low reliability                   | `[u]` (numbered `u1`, `u2`)                                                      | `u`           | `E` use with caution                                | not stated                              | not stated                           |
+  | Estimated / provisional / revised | `[e]`, `[p]`, `[r]`                                                              | `e`, `p`      | `p`, `r`                                            | not stated                              | `(p)` seen via a search summary only |
+  | Break in series                   | `[b]`                                                                            | `\|` or `b`   | not stated                                          | not stated                              | not stated                           |
 
 Sources: <https://analysisfunction.civilservice.gov.uk/policy-store/symbols-in-tables-definitions-and-help/> ; <https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Tutorial:Symbols_and_abbreviations> ; <https://www.statcan.gc.ca/en/concepts/definitions/guide-symbol> ; <https://www.census.gov/data/developers/data-sets/acs-1year/data-notes.html> ; <https://www.bls.gov/news.release/empsit.t08.htm> . The Census ACS page also gives numeric placeholders for API output (for example -888888888 for (X), -666666666 for "-"), which is a cautionary example of encoding symbols as sentinel numbers.
 
