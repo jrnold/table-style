@@ -50,10 +50,11 @@ rules:
   check: judgment
 - id: TLAY-1
   group: TLAY
-  rule: Right-align numeric columns and their column heads on the decimal, adding zeros to keep the alignment;
-    left-align text and its heads; spanner heads may be centred
+  rule: Right-align numeric columns and their column heads on the decimal, padding with whitespace (TLAY-2),
+    never with extra digits; left-align text and its heads; spanner heads may be centred
   basis: Schwabish rules 3-4 (house default); GOV.UK; Few ch. 8; Koschat 3.3. Knaflic sometimes centres,
-    Few allows centring only for equal-length entries [C]
+    Few allows centring only for equal-length entries. Padding with whitespace instead of zeros is the owner's
+    decision, 2026-11-02 [C]
   grade:
   - C
   level: Strict
@@ -61,9 +62,14 @@ rules:
   check: auto
 - id: TLAY-2
   group: TLAY
-  rule: Same number of decimals within a column, so the decimal point and last digit both align; keep
-    parenthesised negatives right-aligned with positives
-  basis: GOV.UK; Few ch. 8; Schwabish rule 3 [C]
+  rule: Align the decimal point within a column, and choose the column's precision on purpose, as the minimum,
+    the maximum or the median precision of its entries, or the precision that shows the differences between
+    rows. Round longer entries to the chosen precision; pad shorter ones with whitespace (figure spaces or the
+    format's decimal alignment), never with zeros that add digits the data do not have. Keep parenthesised
+    negatives right-aligned with positives
+  basis: GOV.UK; Few ch. 8; Schwabish rule 3 ask for the same decimals per column [C]. The four precision
+    choices and whitespace padding instead of zeros are the owner's decision, 2026-11-02, which resolves the
+    conflict between padding with zeros and TNUM-1 (do not imply precision the data lack) [O]
   grade:
   - C
   level: Default

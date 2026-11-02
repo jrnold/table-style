@@ -35,7 +35,7 @@ If a request is ambiguous between Review and Fix, Review.
 2. **Write the table contract** in one line before any code: `Message | Purpose (lookup, compare, archive) | Reader | Rows and columns | Unit and precision | Format and destination`. Ask at most two questions, only if the purpose or destination is unclear. A table meant to be copied or machine-read (archive) is a separate data file with its own rules (TSTR-3, TACC-2).
 3. **Build** in the project's stack. Work through the groups in this order and keep a list of rules you deliberately break:
    - **Numbers first** (TNUM): precision, separators, true minus, units once, missing-value symbols. Round at the end, never before computing.
-   - **Layout** (TLAY): right-align numbers on the decimal, same decimals per column, comparisons in columns, tabular lining figures.
+   - **Layout** (TLAY): right-align numbers on the decimal, comparisons in columns, tabular lining figures. Numbers must be aligned (TLAY-1, TLAY-2): pick the column's precision as the minimum, maximum or median precision of its entries, or the precision that shows the differences between rows, and say which in your delivery note when it is not obvious. Round entries that have more digits. Pad entries that have fewer with whitespace, never zeros, so alignment does not suggest precision the data lack. Mechanics: figure space (U+2007) or `&numsp;` in Markdown and HTML with `font-variant-numeric: tabular-nums`; `cols_align_decimal()` in gt; `siunitx` `S` columns in LaTeX; a number format with `?` placeholders in spreadsheets.
    - **Structure** (TSTR): order rows by value or by the argument, not alphabetically unless lookup of named items is the job; summaries; no merged body cells; repeat headers.
    - **Chrome** (TCHR): light header rule, no vertical lines, white space before fill before rules; colour and bold are never the only carrier of meaning.
    - **Text** (TTXT): title that states the message, subtitle with population, unit and period, source under the table.
@@ -63,8 +63,8 @@ If the user insists, comply, note the exception and their reason in the delivery
 
 | ID | Bad | Good |
 |---|---|---|
-| TLAY-1 | Centred or left-aligned numbers; ragged decimals | Right-align on the decimal, pad with zeros |
-| TLAY-2 | `3.1`, `12.04`, `0.5` in one column | `3.10`, `12.04`, `0.50` |
+| TLAY-1 | Centred or left-aligned numbers; ragged decimals | Right-align on the decimal; pad with whitespace |
+| TLAY-2 | `3.1`, `12.04`, `0.5` ragged; or `38.0` for a measured `38` | One precision per column (min, max, median, or the one that shows row differences); whitespace pads the rest, never extra zeros |
 | TNUM-1 | `0.82734` (SE `0.41`) | Precision the data support; state the rounding in the header |
 | TNUM-3 | `$` or `%` on every cell | Unit once in the header or title |
 | TNUM-4 | Blank cell for "not collected" | `NA`, `n/a`, `.` or a defined symbol, explained in a note |
@@ -84,7 +84,7 @@ One or two sentences: can a reader get the numbers they came for, and is the pre
 ## Findings
 1. **[TLAY-1, Strict/C] Numbers centred**, column "Estimate"
    > `| Estimate |` with `:---:` alignment
-   → right-align (`---:`) and pad decimals
+   → right-align (`---:`) and pad shorter entries with figure spaces, not zeros
 2. **[TNUM-4, Default/C] Blank cells hide missingness**, row "Region 3"
    > ...
 
