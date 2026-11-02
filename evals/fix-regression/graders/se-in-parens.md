@@ -1,6 +1,6 @@
 ---
 type: regex
-pattern: '\(\s*(?:<[^>]+>\s*)*0\.\d{2,3}'
+pattern: '\(\s*(?:<[^>]+>\s*)*0\.\d+'
 match: contains
 target: { source: file, path: models.html }
 ---

@@ -23,6 +23,7 @@ On older Claude Code, add the marketplace first: `/plugin marketplace add jrnold
 | [`rules.yaml`](rules.yaml) | 38 rules in 7 groups (TSEL choice of form, TLAY layout, TNUM numbers, TCHR chrome, TSTR structure and order, TTXT titles and notes, TACC accessibility). Each has a level (Strict, Default, Advisory), an evidence grade, and its sources. Where sources split, the house default follows Schwabish 2020. |
 | [`docs/notes/`](docs/notes/best-practices.md) | The research: a synthesis, page-level reading notes on Few, Tufte, Knaflic, Schwabish, Wainer, Koschat, and a note on regression tables, sparklines and missing values (CONSORT, STROBE, Jann). |
 | `skills/table-style/` | The skill. Modes: build, review (report only), fix, choose (table or chart). Reads `rules.yaml` and the notes in place. |
+| `skills/table-style/scripts/lint_table.py` | Lints Markdown, Quarto and HTML tables for the mechanical rules (TLAY-1, TLAY-2, TLAY-5, TNUM-2, TNUM-3, TNUM-4, TCHR-1, TSTR-6, TACC-1). Stdlib only; run with `uv run`. Exit 1 on findings. The skill runs it when it builds or reviews a table. |
 
 No rule is graded E (experimental): the table-layout literature has practitioner consensus and one small
 experiment (Cook and Teo 2011), not controlled studies. The skill says so when asked.
@@ -33,6 +34,8 @@ experiment (Cook and Teo 2011), not controlled studies. The skill says so when a
 
 ```bash
 claude plugin validate .
+uv run --with pytest pytest skills/table-style/tests
+uv run skills/table-style/scripts/lint_table.py table.md   # add --json for machine output
 ```
 
 ## Evals

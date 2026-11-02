@@ -23,7 +23,7 @@ Where sources split, the house default is Schwabish 2020, *Ten guidelines for be
 ## Mode
 
 - **Build**: the user wants a table made (from data, from an analysis, in a given format). Apply the rules while writing it.
-- **Review**: the user asks to check, critique or audit. Report and stop. Do not edit until the user approves.
+- **Review**: the user asks to check, critique or audit. Run `lint_table.py` on the file (step 5), read the table for the rules it cannot check, then report and stop. Do not edit until the user approves. Do not paste the linter's output as the report: group its findings with your own under the report format below.
 - **Fix**: the user asks to revise or clean up an existing table. Edit it, then list what changed by rule id.
 - **Choose**: the user asks whether something should be a table. Answer from TSEL-1 to TSEL-3, briefly.
 
@@ -41,7 +41,11 @@ If a request is ambiguous between Review and Fix, Review.
    - **Text** (TTXT): title that states the message, subtitle with population, unit and period, source under the table.
    - **Accessibility** (TACC): real table markup with header cells and `scope`; never an image of a table; no spacer rows or columns.
 4. **Use the right pattern for statistical tables.** Regression: estimate with its standard error in parentheses on the next line, closing parentheses hung right, N and fit rows set apart (TNUM-5, TNUM-6); many coefficients should be a chart. Baseline: mean and SD, counts and proportions, missingness, no standard errors for spread and no significance tests (TNUM-7). Outcome: each group's summary plus the contrast with its confidence interval (TNUM-8).
-5. **Render and look.** For HTML, Quarto or LaTeX, render to an image or PDF and read it at final size: alignment, clipping, wrapping, column widths, whether the header is distinct. For Markdown, check the alignment row (`---:` for numbers). Never say a table was rendered or inspected if it was not.
+5. **Lint, then render and look.** For a Markdown, Quarto or HTML table, run the mechanical checks on the file and fix every finding or note the exception:
+   ```bash
+   uv run "${CLAUDE_PLUGIN_ROOT}/skills/table-style/scripts/lint_table.py" table.md   # add --json for machine output
+   ```
+   It checks TLAY-1, TLAY-2, TLAY-5, TNUM-2, TNUM-3, TNUM-4, TCHR-1, TSTR-6 and TACC-1; exit 1 means findings. It cannot judge titles, order, emphasis or whether the digits follow the uncertainty, so a clean run is not a clean table. Then, for HTML, Quarto or LaTeX, render to an image or PDF and read it at final size: alignment, clipping, wrapping, column widths, whether the header is distinct. For Markdown, check the alignment row (`---:` for numbers). Never say a table was rendered or inspected if it was not.
 6. **Deliver**: the table or its path, the contract line, rules you overrode with the reason, and anything unchecked.
 
 ## Digits for estimates and uncertainty
