@@ -82,7 +82,9 @@ def test_true_minus_ok():
 def test_thousands_separator_tnum2():
     md = "| A | N |\n|:--|--:|\n| x | 48210 |\n| y | 12004 |\n| z | 99999 |\n"
     assert "TNUM-2" in rules(md)
-    assert "TNUM-2" not in rules(md.replace("48210", "48,210").replace("12004", "12,004").replace("99999", "99,999"))
+    assert "TNUM-2" not in rules(
+        md.replace("48210", "48,210").replace("12004", "12,004").replace("99999", "99,999")
+    )
 
 
 def test_unit_on_every_cell_tnum3():
@@ -124,47 +126,72 @@ def test_good_html_passes():
 
 
 def test_html_left_aligned_numbers():
-    assert "TLAY-1" in rules(GOOD_HTML.replace("td.num, th.num { text-align: right; }", ""), "t.html")
+    assert "TLAY-1" in rules(
+        GOOD_HTML.replace("td.num, th.num { text-align: right; }", ""), "t.html"
+    )
 
 
 def test_html_inline_right_alignment():
-    h = GOOD_HTML.replace("td.num, th.num { text-align: right; }", "").replace('class="num"', 'style="text-align:right"')
+    h = GOOD_HTML.replace("td.num, th.num { text-align: right; }", "").replace(
+        'class="num"', 'style="text-align:right"'
+    )
     assert "TLAY-1" not in rules(h, "t.html")
 
 
 def test_html_unknown_selector_not_flagged():
-    h = GOOD_HTML.replace("td.num, th.num { text-align: right; }", "td:nth-child(2) { text-align: right; }")
+    h = GOOD_HTML.replace(
+        "td.num, th.num { text-align: right; }", "td:nth-child(2) { text-align: right; }"
+    )
     assert "TLAY-1" not in rules(h, "t.html")
 
 
 def test_html_missing_scope_and_th():
-    assert "TACC-1" in rules(GOOD_HTML.replace(' scope="col"', "").replace(' scope="row"', ""), "t.html")
+    assert "TACC-1" in rules(
+        GOOD_HTML.replace(' scope="col"', "").replace(' scope="row"', ""), "t.html"
+    )
     no_th = GOOD_HTML.replace("<th", "<td").replace("</th>", "</td>")
     assert "TACC-1" in rules(no_th, "t.html")
 
 
 def test_html_borders_tchr1():
-    assert "TCHR-1" in rules(GOOD_HTML.replace("thead th { border-bottom: 1px solid #000; }", "td, th { border: 1px solid #000; }"), "t.html")
+    assert "TCHR-1" in rules(
+        GOOD_HTML.replace(
+            "thead th { border-bottom: 1px solid #000; }", "td, th { border: 1px solid #000; }"
+        ),
+        "t.html",
+    )
     assert "TCHR-1" in rules(GOOD_HTML.replace("<table>", '<table border="1">'), "t.html")
-    assert "TCHR-1" in rules(GOOD_HTML.replace("thead th { border-bottom: 1px solid #000; }", "td { border-left: 1px solid #000; }"), "t.html")
+    assert "TCHR-1" in rules(
+        GOOD_HTML.replace(
+            "thead th { border-bottom: 1px solid #000; }", "td { border-left: 1px solid #000; }"
+        ),
+        "t.html",
+    )
 
 
 def test_html_merged_body_cells_tstr6():
-    h = GOOD_HTML.replace('<tr><th scope="row">B</th><td class="num">12,004</td></tr>', '<tr><td colspan="2">Group</td></tr>')
+    h = GOOD_HTML.replace(
+        '<tr><th scope="row">B</th><td class="num">12,004</td></tr>',
+        '<tr><td colspan="2">Group</td></tr>',
+    )
     assert "TSTR-6" in rules(h, "t.html")
 
 
 def test_html_header_colspan_allowed():
-    h = GOOD_HTML.replace("<thead><tr>", '<thead><tr><th colspan="2" scope="colgroup">Both</th></tr><tr>')
+    h = GOOD_HTML.replace(
+        "<thead><tr>", '<thead><tr><th colspan="2" scope="colgroup">Both</th></tr><tr>'
+    )
     assert "TSTR-6" not in rules(h, "t.html")
 
 
 def test_html_tabular_figures_tlay5():
-    assert "TLAY-5" in rules(GOOD_HTML.replace("table { font-variant-numeric: tabular-nums; }", ""), "t.html")
+    assert "TLAY-5" in rules(
+        GOOD_HTML.replace("table { font-variant-numeric: tabular-nums; }", ""), "t.html"
+    )
 
 
 def test_html_spacer_row_tacc1():
-    h = GOOD_HTML.replace("</tbody>", '<tr><td></td><td></td></tr></tbody>')
+    h = GOOD_HTML.replace("</tbody>", "<tr><td></td><td></td></tr></tbody>")
     assert "TACC-1" in rules(h, "t.html")
 
 
@@ -173,7 +200,9 @@ def test_cli_exit_codes_and_json(tmp_path):
     good.write_text(GOOD_MD)
     bad = tmp_path / "bad.md"
     bad.write_text(GOOD_MD.replace("--:", ":-:"))
-    run = lambda *a: subprocess.run([sys.executable, str(SCRIPT), *a], capture_output=True, text=True)
+    run = lambda *a: subprocess.run(
+        [sys.executable, str(SCRIPT), *a], capture_output=True, text=True
+    )
     assert run(str(good)).returncode == 0
     r = run("--json", str(bad))
     assert r.returncode == 1 and json.loads(r.stdout)[0]["rule"] == "TLAY-1"
