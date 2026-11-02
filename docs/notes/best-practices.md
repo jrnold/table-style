@@ -115,7 +115,7 @@ Each rule lists where it comes from. "Agreement" below means independent sources
 ## Suggested next steps
 
 1. ~~Read Wainer 1997, Wainer 1992 and Schwabish 2020~~ Done 2026-10-26; see `reading-wainer-schwabish-full-text.md`.
-1b. Regression tables, sparklines, and missing/suppressed values are covered in `regression-sparklines-missing.md`; its "where sources disagree" section is the input for the rules.
+   1b. Regression tables, sparklines, and missing/suppressed values are covered in `regression-sparklines-missing.md`; its "where sources disagree" section is the input for the rules.
 2. A second pass on statistical-table specifics: regression tables, tables with intervals, missing/suppressed symbols, and number formatting (locale, minus sign, significant figures).
 3. Turn this into rules in the same shape as jrviz (ID, grade, tier) and decide whether tables extend jrviz or the tech-writing plugin. The technical-writing house style (no em dashes, sentence case) already covers cell text; the numeric rules belong with jrviz tokens (the HANDOFF's item 4: gt / great_tables).
 

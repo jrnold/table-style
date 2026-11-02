@@ -10,11 +10,11 @@ Build tables that let a reader look up, compare or copy exact numbers without ef
 
 The rules are `${CLAUDE_PLUGIN_ROOT}/rules.yaml` (38 rules; id, rule, basis, grade, level, check). The evidence is in `${CLAUDE_PLUGIN_ROOT}/docs/notes/`. Read `rules.yaml` before you build or review. Open a note only when a case needs its detail:
 
-| Note | Read when |
-|---|---|
-| `best-practices.md` | The rule's basis is unclear, or sources disagree; has the "Where the sources disagree" list |
-| `regression-sparklines-missing.md` | Regression, baseline or outcome tables (CONSORT, STROBE), in-cell graphics, missing-value symbols |
-| `reading-few-tufte.md`, `reading-knaflic.md`, `reading-schwabish-wainer-koschat.md`, `reading-wainer-schwabish-full-text.md` | You need the page-level source for a rule |
+  | Note                                                                                                                         | Read when                                                                                         |
+  | ---------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+  | `best-practices.md`                                                                                                          | The rule's basis is unclear, or sources disagree; has the "Where the sources disagree" list       |
+  | `regression-sparklines-missing.md`                                                                                           | Regression, baseline or outcome tables (CONSORT, STROBE), in-cell graphics, missing-value symbols |
+  | `reading-few-tufte.md`, `reading-knaflic.md`, `reading-schwabish-wainer-koschat.md`, `reading-wainer-schwabish-full-text.md` | You need the page-level source for a rule                                                         |
 
 Grades: **E** experimental, **C** consensus of three or more independent guides, **O** opinion or theory, **U** untested. No rule here is graded E: nothing in the table-layout literature is a controlled study. Say so when asked how strong the evidence is, and do not present a C or O rule as tested.
 
@@ -32,7 +32,9 @@ If a request is ambiguous between Review and Fix, Review.
 ## Procedure
 
 1. **Decide table or not** (TSEL-1 to TSEL-3). One or two numbers go in a sentence. A table readers will scan for a pattern needs an in-cell aid or should be a chart. A table for looking up, copying, mixed units or summary plus detail is correct as a table. If it should be a chart, say so once, offer the chart, and build the table only if the user still wants it.
+
 2. **Write the table contract** in one line before any code: `Message | Purpose (lookup, compare, archive) | Reader | Rows and columns | Unit and precision | Format and destination`. Ask at most two questions, only if the purpose or destination is unclear. A table meant to be copied or machine-read (archive) is a separate data file with its own rules (TSTR-3, TACC-2).
+
 3. **Build** in the project's stack. Work through the groups in this order and keep a list of rules you deliberately break:
    - **Numbers first** (TNUM): precision, separators, true minus, units once, missing-value symbols. Round at the end, never before computing. For any estimate shown with a standard error, SD or interval, the uncertainty sets the digits (TNUM-1, below).
    - **Layout** (TLAY): right-align numbers on the decimal, comparisons in columns, tabular lining figures. Numbers must be aligned (TLAY-1, TLAY-2): pick the column's precision as the minimum, maximum or median precision of its entries, or the precision that shows the differences between rows, and say which in your delivery note when it is not obvious. Round entries that have more digits. Pad entries that have fewer with whitespace, never zeros, so alignment does not suggest precision the data lack. Mechanics: figure space (U+2007) or `&numsp;` in Markdown and HTML with `font-variant-numeric: tabular-nums`; `cols_align_decimal()` in gt; `siunitx` `S` columns in LaTeX; a number format with `?` placeholders in spreadsheets.
@@ -40,12 +42,15 @@ If a request is ambiguous between Review and Fix, Review.
    - **Chrome** (TCHR): light header rule, no vertical lines, white space before fill before rules; colour and bold are never the only carrier of meaning.
    - **Text** (TTXT): title that states the message, subtitle with population, unit and period, source under the table.
    - **Accessibility** (TACC): real table markup with header cells and `scope`; never an image of a table; no spacer rows or columns.
+
 4. **Use the right pattern for statistical tables.** Regression: estimate with its standard error in parentheses on the next line, closing parentheses hung right, N and fit rows set apart (TNUM-5, TNUM-6); many coefficients should be a chart. Baseline: mean and SD, counts and proportions, missingness, no standard errors for spread and no significance tests (TNUM-7). Outcome: each group's summary plus the contrast with its confidence interval (TNUM-8).
+
 5. **Lint, then render and look.** For a Markdown, Quarto or HTML table, run the mechanical checks on the file and fix every finding or note the exception:
    ```bash
    uv run "${CLAUDE_PLUGIN_ROOT}/skills/table-style/scripts/lint_table.py" table.md   # add --json for machine output
    ```
    It checks TLAY-1, TLAY-2, TLAY-5, TNUM-2, TNUM-3, TNUM-4, TCHR-1, TSTR-6 and TACC-1; exit 1 means findings. It cannot judge titles, order, emphasis or whether the digits follow the uncertainty, so a clean run is not a clean table. Then, for HTML, Quarto or LaTeX, render to an image or PDF and read it at final size: alignment, clipping, wrapping, column widths, whether the header is distinct. For Markdown, check the alignment row (`---:` for numbers). Never say a table was rendered or inspected if it was not.
+
 6. **Deliver**: the table or its path, the contract line, rules you overrode with the reason, and anything unchecked.
 
 ## Digits for estimates and uncertainty
@@ -75,19 +80,19 @@ If the user insists, comply, note the exception and their reason in the delivery
 
 ## Strict and key Default rules at a glance
 
-| ID | Bad | Good |
-|---|---|---|
-| TLAY-1 | Centred or left-aligned numbers; ragged decimals | Right-align on the decimal; pad with whitespace |
-| TLAY-2 | `3.1`, `12.04`, `0.5` ragged; or `38.0` for a measured `38` | One precision per column (min, max, median, or the one that shows row differences); whitespace pads the rest, never extra zeros |
-| TNUM-1 | `0.82734` (SE `0.41`), or three decimals everywhere | `0.8` (SE `0.4`): uncertainty sets the digits; state the rounding in the header |
-| TNUM-3 | `$` or `%` on every cell | Unit once in the header or title |
-| TNUM-4 | Blank cell for "not collected" | `NA`, `n/a`, `.` or a defined symbol, explained in a note |
-| TCHR-1 | A border around every cell | Rule under the head, one above the notes, nothing between |
-| TCHR-3 | Red cell = bad, nothing else says so | Colour plus a sign, symbol or word; 3:1 contrast |
-| TSTR-1 | Rows in alphabetical order | Rows by value or by the comparison the title makes |
-| TSTR-6 | Merged cells in the body | Split the table; keep cells short and parallel |
-| TTXT-1 | "Table 2. Results" | "Treatment raised 7-day retention by 2.1 points" plus population, unit and period |
-| TACC-1 | A screenshot of a table | `<table>` with `<th scope>` or the format's native table |
+  | ID     | Bad                                                         | Good                                                                                                                            |
+  | ------ | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+  | TLAY-1 | Centred or left-aligned numbers; ragged decimals            | Right-align on the decimal; pad with whitespace                                                                                 |
+  | TLAY-2 | `3.1`, `12.04`, `0.5` ragged; or `38.0` for a measured `38` | One precision per column (min, max, median, or the one that shows row differences); whitespace pads the rest, never extra zeros |
+  | TNUM-1 | `0.82734` (SE `0.41`), or three decimals everywhere         | `0.8` (SE `0.4`): uncertainty sets the digits; state the rounding in the header                                                 |
+  | TNUM-3 | `$` or `%` on every cell                                    | Unit once in the header or title                                                                                                |
+  | TNUM-4 | Blank cell for "not collected"                              | `NA`, `n/a`, `.` or a defined symbol, explained in a note                                                                       |
+  | TCHR-1 | A border around every cell                                  | Rule under the head, one above the notes, nothing between                                                                       |
+  | TCHR-3 | Red cell = bad, nothing else says so                        | Colour plus a sign, symbol or word; 3:1 contrast                                                                                |
+  | TSTR-1 | Rows in alphabetical order                                  | Rows by value or by the comparison the title makes                                                                              |
+  | TSTR-6 | Merged cells in the body                                    | Split the table; keep cells short and parallel                                                                                  |
+  | TTXT-1 | "Table 2. Results"                                          | "Treatment raised 7-day retention by 2.1 points" plus population, unit and period                                               |
+  | TACC-1 | A screenshot of a table                                     | `<table>` with `<th scope>` or the format's native table                                                                        |
 
 ## Review report
 

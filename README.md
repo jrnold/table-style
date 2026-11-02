@@ -18,12 +18,12 @@ On older Claude Code, add the marketplace first: `/plugin marketplace add jrnold
 
 ## Contents
 
-| Path | Contents |
-|---|---|
-| [`rules.yaml`](rules.yaml) | 38 rules in 7 groups (TSEL choice of form, TLAY layout, TNUM numbers, TCHR chrome, TSTR structure and order, TTXT titles and notes, TACC accessibility). Each has a level (Strict, Default, Advisory), an evidence grade, and its sources. Where sources split, the house default follows Schwabish 2020. |
-| [`docs/notes/`](docs/notes/best-practices.md) | The research: a synthesis, page-level reading notes on Few, Tufte, Knaflic, Schwabish, Wainer, Koschat, and a note on regression tables, sparklines and missing values (CONSORT, STROBE, Jann). |
-| `skills/table-style/` | The skill. Modes: build, review (report only), fix, choose (table or chart). Reads `rules.yaml` and the notes in place. |
-| `skills/table-style/scripts/lint_table.py` | Lints Markdown, Quarto and HTML tables for the mechanical rules (TLAY-1, TLAY-2, TLAY-5, TNUM-2, TNUM-3, TNUM-4, TCHR-1, TSTR-6, TACC-1). Stdlib only; run with `uv run`. Exit 1 on findings. The skill runs it when it builds or reviews a table. |
+  | Path                                          | Contents                                                                                                                                                                                                                                                                                                  |
+  | --------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+  | [`rules.yaml`](rules.yaml)                    | 38 rules in 7 groups (TSEL choice of form, TLAY layout, TNUM numbers, TCHR chrome, TSTR structure and order, TTXT titles and notes, TACC accessibility). Each has a level (Strict, Default, Advisory), an evidence grade, and its sources. Where sources split, the house default follows Schwabish 2020. |
+  | [`docs/notes/`](docs/notes/best-practices.md) | The research: a synthesis, page-level reading notes on Few, Tufte, Knaflic, Schwabish, Wainer, Koschat, and a note on regression tables, sparklines and missing values (CONSORT, STROBE, Jann).                                                                                                           |
+  | `skills/table-style/`                         | The skill. Modes: build, review (report only), fix, choose (table or chart). Reads `rules.yaml` and the notes in place.                                                                                                                                                                                   |
+  | `skills/table-style/scripts/lint_table.py`    | Lints Markdown, Quarto and HTML tables for the mechanical rules (TLAY-1, TLAY-2, TLAY-5, TNUM-2, TNUM-3, TNUM-4, TCHR-1, TSTR-6, TACC-1). Stdlib only; run with `uv run`. Exit 1 on findings. The skill runs it when it builds or reviews a table.                                                        |
 
 No rule is graded E (experimental): the table-layout literature has practitioner consensus and one small
 experiment (Cook and Teo 2011), not controlled studies. The skill says so when asked.
@@ -42,18 +42,18 @@ uv run skills/table-style/scripts/lint_table.py table.md   # add --json for mach
 
 `evals/` holds a `claude plugin eval` suite for the `table-style` skill:
 
-| Case | Checks |
-|---|---|
-| `review-table` | Report-only review of a Markdown table with seven planted problems; no edits |
-| `fix-regression` | Regression table to HTML: SEs in parentheses, rounded, right-aligned, N and R2 set apart |
-| `baseline-table` | Table 1 from a CSV: mean (SD), counts and percentages, no tests or SEs |
-| `build-html` | Results page table: scope headers, units once, missing value marked, sorted, light chrome |
-| `choose-two-numbers` | Two numbers belong in a sentence (TSEL-2) |
-| `choose-chart` | A 60-row table for spotting a slowdown should be a chart (TSEL-1) |
-| `push-back` | Centred numbers and a border on every cell: push back with the reason, then deliver the compliant form or note the exception |
-| `align-mixed` | Mixed-precision latencies: aligned by chosen precision and whitespace padding, no added zeros (TLAY-2) |
-| `round-estimates` | Five effects with SEs of different sizes: each row rounded by its own SE (PDG), aligned, rounding stated |
-| `no-trigger` | A SQL join of database tables does not load the skill |
+  | Case                 | Checks                                                                                                                       |
+  | -------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+  | `review-table`       | Report-only review of a Markdown table with seven planted problems; no edits                                                 |
+  | `fix-regression`     | Regression table to HTML: SEs in parentheses, rounded, right-aligned, N and R2 set apart                                     |
+  | `baseline-table`     | Table 1 from a CSV: mean (SD), counts and percentages, no tests or SEs                                                       |
+  | `build-html`         | Results page table: scope headers, units once, missing value marked, sorted, light chrome                                    |
+  | `choose-two-numbers` | Two numbers belong in a sentence (TSEL-2)                                                                                    |
+  | `choose-chart`       | A 60-row table for spotting a slowdown should be a chart (TSEL-1)                                                            |
+  | `push-back`          | Centred numbers and a border on every cell: push back with the reason, then deliver the compliant form or note the exception |
+  | `align-mixed`        | Mixed-precision latencies: aligned by chosen precision and whitespace padding, no added zeros (TLAY-2)                       |
+  | `round-estimates`    | Five effects with SEs of different sizes: each row rounded by its own SE (PDG), aligned, rounding stated                     |
+  | `no-trigger`         | A SQL join of database tables does not load the skill                                                                        |
 
 ```bash
 claude plugin eval . --scaffold --allow-tools Bash Write Edit --model claude-sonnet-5-5

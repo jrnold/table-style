@@ -1,6 +1,6 @@
 ---
 type: regex
-pattern: '<img|background-image|data:image'
+pattern: "<img|background-image|data:image"
 match: not_contains
 target: { source: file, path: arms.html }
 ---

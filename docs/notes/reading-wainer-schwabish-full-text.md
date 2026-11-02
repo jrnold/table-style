@@ -2,11 +2,11 @@
 
 Written 2026-10-26. This supersedes the "not obtained" status in `reading-schwabish-wainer-koschat.md`; the PDFs are now in Zotero and were read through `zotero-cli read`. Page numbers are journal pages.
 
-| Paper | Zotero | Pages read |
-|---|---|---|
-| Schwabish (2020), *J. Benefit-Cost Analysis* 11(2): 151-178, doi:10.1017/bca.2020.11 | 699VV5XS (PDF RFSUAE7P) | all 28 |
-| Wainer (1997), *JEBS* 22(1): 1-30 | 5XM8759A (PDF D3XUYHLP) | all 31 |
-| Wainer (1992), *Educational Researcher* 21(1): 14-23 | JJSGMCQF (PDF HRDUNXWS) | all 10 |
+  | Paper                                                                                | Zotero                  | Pages read |
+  | ------------------------------------------------------------------------------------ | ----------------------- | ---------- |
+  | Schwabish (2020), *J. Benefit-Cost Analysis* 11(2): 151-178, doi:10.1017/bca.2020.11 | 699VV5XS (PDF RFSUAE7P) | all 28     |
+  | Wainer (1997), *JEBS* 22(1): 1-30                                                    | 5XM8759A (PDF D3XUYHLP) | all 31     |
+  | Wainer (1992), *Educational Researcher* 21(1): 14-23                                 | JJSGMCQF (PDF HRDUNXWS) | all 10     |
 
 Extraction was clean for prose. Table cells in the NAEP tables (Wainer 1997, Tables 5 and 10) and the Schwabish redesign tables are garbled in the text layer; I relied on the prose describing them, not the cell values.
 
