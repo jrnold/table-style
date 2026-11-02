@@ -129,14 +129,24 @@ rules:
   check: judgment
 - id: TNUM-1
   group: TNUM
-  rule: 'Use the precision the data support and the reader needs: not five decimals where they suggest
-    false accuracy, not so few that real variation is masked; state the rounding in the title or header.
-    Two effective digits (Ehrenberg, Wainer) is an option for tables meant for comparison, not the default'
-  basis: Schwabish rule 5 (house default); Few and Knaflic agree (purpose-dependent, no digit count);
-    Ehrenberg rule 1 and Wainer (two digits) and Koschat (five or fewer) are stricter [C]. The standards
-    differ
+  rule: 'Let the uncertainty set the digits. For an estimate with a standard error or other uncertainty, keep
+    one or two significant digits of the uncertainty (PDG: two if its leading three digits are 100 to 354,
+    one if 355 to 949, 950 to 999 round up to the next power of ten and keep two), and round the estimate to
+    the same decimal place; use significant digits, not a fixed number of decimals. Round once, at the end.
+    For values with no uncertainty shown, use the precision the reader needs, usually two significant digits.
+    Ratios: add digits until the rounded interval stays on the same side of 1 (Goldilocks rounding). p values:
+    one significant digit, never 0.000. State the rounding in the title or header; unrounded values go in
+    a data file or appendix'
+  basis: GUM 7.2.6, NIST GLP 9, PDG, Cole 2015 (rule of four for ratios), Vehtari, Astier and Wolak
+    (digits to the first non-distinct rank) all let the uncertainty set the digits [C]. For readers, coarser
+    is better for point estimates (Witteman 2011, n = 3,422; Nguyen 2022) and Ehrenberg 1977 and Wainer 1997
+    argue for two digits, on cognitive and sampling-error grounds [C]; Schwabish rule 5 (house default) gives
+    no digit count and warns against too few. No experiment varies digits next to an interval, so coarser
+    display is extrapolated [U]. Rules and helpers are in uncertainty-communication (numbers/), decision
+    2026-11-02
   grade:
   - C
+  - U
   level: Default
   scope: Both
   check: semi
@@ -187,9 +197,12 @@ rules:
   group: TNUM
   rule: In regression tables show each estimate with its standard error in parentheses on the next line,
     right-aligned with closing parentheses hung to the right so decimals line up; set the N, R-squared
-    and fixed-effect rows apart with white space. For a table of many coefficients, convert it to a chart.
+    and fixed-effect rows apart with white space. Round each coefficient and its standard error by that
+    row's standard error (TNUM-1) and align the column on the decimal of the most precise row, padding the
+    less precise rows with whitespace (TLAY-2). For a table of many coefficients, convert it to a chart.
     A column-level error term (Wainer) or an interval graphic (Koschat) is an option, not the default
-  basis: Schwabish Examples 2 and 4 (house default); Wainer 1997 and Koschat Fig. 6 are alternatives [O/U]
+  basis: Schwabish Examples 2 and 4 (house default); Wainer 1997 and Koschat Fig. 6 are alternatives. Per-row
+    rounding with column alignment combines TNUM-1 and TLAY-2 and has not been tested on readers [O/U]
   grade:
   - O
   - U

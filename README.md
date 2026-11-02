@@ -49,6 +49,7 @@ claude plugin validate .
 | `choose-chart` | A 60-row table for spotting a slowdown should be a chart (TSEL-1) |
 | `push-back` | Centred numbers and a border on every cell: push back with the reason, then deliver the compliant form or note the exception |
 | `align-mixed` | Mixed-precision latencies: aligned by chosen precision and whitespace padding, no added zeros (TLAY-2) |
+| `round-estimates` | Five effects with SEs of different sizes: each row rounded by its own SE (PDG), aligned, rounding stated |
 | `no-trigger` | A SQL join of database tables does not load the skill |
 
 ```bash
