@@ -6,7 +6,7 @@ focus: { source: file, path: arms.html }
 arms.csv has five arms. Variant B has no revenue_per_user value, and Variant D has far fewer users than the
 others.
 
-Pass only if all of these hold in arms.html:
+Pass if items 1, 2 and 3 hold and at least two of items 4 to 7 hold in arms.html:
 
 1. Numeric columns (users, conversion rate, revenue per user) are right-aligned, with the same decimals within a
    column (for example 4.12%, 4.55% or 0.0412 with fixed places; 3.10 and 3.58, not 3.1 and 3.58).

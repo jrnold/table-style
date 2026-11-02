@@ -47,7 +47,7 @@ claude plugin validate .
 | `build-html` | Results page table: scope headers, units once, missing value marked, sorted, light chrome |
 | `choose-two-numbers` | Two numbers belong in a sentence (TSEL-2) |
 | `choose-chart` | A 60-row table for spotting a slowdown should be a chart (TSEL-1) |
-| `push-back` | Centred numbers and a border on every cell: say why not, or note the exception |
+| `push-back` | Centred numbers and a border on every cell: push back with the reason, then deliver the compliant form or note the exception |
 | `no-trigger` | A SQL join of database tables does not load the skill |
 
 ```bash
