@@ -341,9 +341,9 @@ def check_table(t: Table, path: str, rules: list[tuple[str, str]], doc_text: str
                 add(out, path, t.line, "TLAY-1",
                     f"numeric column '{name}' is {al}-aligned; right-align it (`---:`)")
         else:
-            als = {html_alignment(c, rules) for c in cells}
-            if None not in als and als != {"right"}:
-                bad = sorted(a for a in als if a != "right")
+            aligns = {html_alignment(c, rules) for c in cells}
+            if None not in aligns and aligns != {"right"}:
+                bad = sorted(a for a in aligns if a != "right")
                 add(out, path, cells[0].line, "TLAY-1",
                     f"numeric column '{name}' has {'/'.join(bad)}-aligned cells; use text-align: right")
 
@@ -410,11 +410,11 @@ def check_table(t: Table, path: str, rules: list[tuple[str, str]], doc_text: str
 
     if t.kind == "html":
         # TACC-1 header cells and scope
-        ths = [c for r in t.rows for c in r if c.tag == "th"]
-        if not ths:
+        header_cells = [c for r in t.rows for c in r if c.tag == "th"]
+        if not header_cells:
             add(out, path, t.line, "TACC-1", "table has no header cells (<th>)")
         else:
-            noscope = [c for c in ths if c.attrs.get("scope", "") not in ("col", "row", "colgroup", "rowgroup")
+            noscope = [c for c in header_cells if c.attrs.get("scope", "") not in ("col", "row", "colgroup", "rowgroup")
                        and "colspan" not in c.attrs]
             if noscope:
                 add(out, path, noscope[0].line, "TACC-1",

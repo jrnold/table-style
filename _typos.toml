@@ -1,0 +1,27 @@
+# Lint baseline: typos. Add project words under [default.extend-words] with a comment.
+[files]
+extend-exclude = [
+  "*.bib",
+  "*.html",
+  "*.lock",
+  "_freeze/",
+  "_site/",
+  "data/",
+  "data-raw/",
+]
+
+[default]
+extend-ignore-re = [
+  # Hex strings and hashes
+  "\\b[0-9a-f]{7,40}\\b",
+  # A line ending in a `spellchecker:disable-line` comment
+  "(?Rm)^.*(#|//|--)\\s*spellchecker:disable-line$",
+  # Zotero item keys: upper-case letters and digits with at least one digit, such as Q87UE39E (docs/notes)
+  "\\b[A-Z0-9]*[0-9][A-Z0-9]*\\b",
+]
+
+[default.extend-words]
+# American Economic Review, cited as a style guide in docs/notes
+AER = "AER"
+# "ND" is quoted from the Eurostat missing-value guidance in docs/notes
+ND = "ND"
