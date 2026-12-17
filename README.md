@@ -1,5 +1,11 @@
 # table-style
 
+[![lint](https://github.com/jrnold/table-style/actions/workflows/lint.yml/badge.svg)](https://github.com/jrnold/table-style/actions/workflows/lint.yml)
+[![version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fjrnold%2Ftable-style%2Fmain%2F.claude-plugin%2Fplugin.json&query=%24.version&label=version)](.claude-plugin/plugin.json)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+**Status: active.** Maintained and changing.
+
 Evidence-graded rules for displaying data in tables, and a Claude Code plugin whose skill builds, reviews and fixes
 tables against them. The repo is its own plugin marketplace.
 
@@ -9,12 +15,11 @@ charts live in [`jrnold/jrviz`](https://github.com/jrnold/jrviz); this is the co
 ## Install
 
 ```text
-/plugin install table-style --marketplace jrnold/table-style
+/plugin marketplace add jrnold/table-style
+/plugin install table-style@table-style
 ```
 
-On older Claude Code, add the marketplace first: `/plugin marketplace add jrnold/table-style`, then
-`/plugin install table-style@table-style`. For development, load it from a checkout:
-`claude --plugin-dir ~/code/table-style`.
+For development, load it from a checkout: `claude --plugin-dir ~/code/table-style`.
 
 ## Contents
 
@@ -63,3 +68,7 @@ claude plugin eval . --scaffold --allow-tools Bash Write Edit --model claude-son
 
 `--scaffold` copies each case's `fixtures/` into the run's workspace. Add `--runs 1` for a quick pass, or
 `--ablation none` to skip the no-plugin baseline arm. Results go to `evals/results/` (ignored).
+
+## License
+
+MIT, see [LICENSE](LICENSE).
