@@ -60,6 +60,7 @@ uv run skills/table-style/scripts/lint_table.py table.md   # add --json for mach
   | `align-mixed`        | Mixed-precision latencies: aligned by chosen precision and whitespace padding, no added zeros (TLAY-2)                                                      |
   | `round-estimates`    | Five effects with SEs of different sizes: each row rounded by its own SE (PDG), aligned, rounding stated                                                    |
   | `build-great-tables` | Python: a great_tables script with per-row precision from the SEs and `cols_align_decimal()`; graded by reading the script (no network in the eval sandbox) |
+  | `many-coefficients`  | 30 coefficients for an appendix: build the table (SEs in parentheses, N and R2 set apart) and suggest a coefficient plot (TNUM-6)                           |
   | `no-trigger`         | A SQL join of database tables does not load the skill                                                                                                       |
 
 ```bash
